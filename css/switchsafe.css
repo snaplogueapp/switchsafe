@@ -1255,3 +1255,139 @@ a:hover{color:var(--pine-dark)}
   .results fieldset.truth-row{padding:var(--s4);border-radius:20px}
   .results .table-scroll{border-radius:20px}
 }
+
+/* ============================================================
+   INTERACTIVE PASS — VVIP clickable & animated
+   The interaction language for the whole tool, layered over
+   Ultra+ and the results-section fix (this block wins ties by
+   cascade order; nothing above was rewritten). One language
+   everywhere: what looks clickable IS clickable, presses are
+   felt, state changes are announced with motion, and every
+   animation runs on transform/opacity only. The matching JS
+   lives in js/interact.js; the reduced-motion block in the
+   base rules already stills everything declared here.
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes ss-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ss-pop{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
+@keyframes ss-row-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ss-slide-down{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ss-shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+@keyframes ss-spin{to{transform:rotate(360deg)}}
+@keyframes ss-dot-pulse{0%,100%{box-shadow:0 0 0 3px rgba(6,118,71,.16)}50%{box-shadow:0 0 0 7px rgba(6,118,71,.05)}}
+@keyframes ss-table-pulse{
+  0%{box-shadow:0 0 0 0 rgba(6,118,71,.45),var(--ring-top),var(--shadow-lg)}
+  100%{box-shadow:0 0 0 16px rgba(6,118,71,0),var(--ring-top),var(--shadow-lg)}
+}
+@keyframes ss-glow-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12px,9px,0) scale(1.06)}}
+
+/* ---------- Buttons: felt presses + a working spinner ---------- */
+.btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn.is-loading{pointer-events:none}
+.btn.is-loading::after{
+  content:"";flex:none;width:16px;height:16px;border-radius:50%;
+  border:2px solid rgba(130,142,158,.35);border-top-color:currentColor;
+  animation:ss-spin .7s linear infinite;
+}
+
+/* ---------- Nav: deepens as you scroll; current section lit ---------- */
+.site-head{transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.site-head.is-scrolled{
+  background:rgba(2,9,6,.94);
+  box-shadow:0 20px 44px -16px rgba(0,0,0,.78);
+}
+.head-link.is-active{color:#fff}
+.head-link.is-active::after{right:0}
+
+/* ---------- Hero: rows cascade in; the glow breathes ---------- */
+.hero-visual::before{animation:ss-glow-drift 11s ease-in-out infinite alternate}
+.hv-live i{animation:pulse 2.6s ease-in-out infinite}
+.hv-row{animation:ss-rise .6s var(--ease) backwards}
+.hv-row:nth-child(1){animation-delay:.60s}
+.hv-row:nth-child(2){animation-delay:.68s}
+.hv-row:nth-child(3){animation-delay:.76s}
+.hv-row:nth-child(4){animation-delay:.84s}
+.hv-row:nth-child(5){animation-delay:.92s}
+
+/* ---------- Dropzones: drag glow, accepted pop, refused shake ---------- */
+.dropzone.is-dragover{
+  transform:scale(1.015);
+  box-shadow:0 0 0 4px rgba(6,118,71,.20),var(--ring-top),var(--shadow-lg);
+}
+.dropzone:focus-visible{box-shadow:var(--focus),var(--ring-top),var(--shadow-md)}
+.dropzone.has-file .file-card{animation:ss-pop .45s var(--ease) backwards}
+.dropzone.has-error{animation:ss-shake .45s var(--ease)}
+.dz-error-msg{animation:ss-slide-down .3s var(--ease) backwards}
+.file-remove:active{transform:scale(.92)}
+
+/* ---------- Progress steps: the working dot breathes, done pops ---------- */
+.progress-steps li.is-current .p-dot{animation:ss-dot-pulse 1.1s ease-in-out infinite}
+.progress-steps li.is-done .p-dot{animation:ss-pop .35s var(--ease)}
+
+/* ---------- Results reveal cascade (driven by js/interact.js) ---------- */
+.ss-in{animation:ss-rise .55s var(--ease) backwards}
+#results-body tr.ss-row-in{animation:ss-row-in .45s var(--ease) backwards}
+.results .table-scroll.ss-pulse{animation:ss-table-pulse .7s var(--ease)}
+
+/* ---------- Kit: success pops, downloads cascade in ---------- */
+.key-success{animation:ss-pop .45s var(--ease) backwards}
+.key-error{animation:ss-slide-down .3s var(--ease) backwards}
+.key-row.has-error .key-input{animation:ss-shake .4s var(--ease)}
+.downloads .packing-slip{animation:ss-rise .5s var(--ease) backwards}
+.dl-row{animation:ss-rise .5s var(--ease) backwards}
+#dl-rows .dl-row:nth-child(1){animation-delay:.05s}
+#dl-rows .dl-row:nth-child(2){animation-delay:.12s}
+#dl-rows .dl-row:nth-child(3){animation-delay:.19s}
+#dl-rows .dl-row:nth-child(4){animation-delay:.26s}
+#dl-rows .dl-row:nth-child(5){animation-delay:.33s}
+
+/* ---------- Footer links: the underline grows ---------- */
+.site-foot a{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+  padding-bottom:1px;
+  transition:background-size .3s var(--ease),color .18s var(--ease);
+}
+.site-foot a:hover{background-size:100% 1px}
+
+/* ---------- Toasts (built by js/interact.js) ---------- */
+.ss-toasts{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;
+  display:flex;flex-direction:column;align-items:center;gap:var(--s2);
+  width:max-content;max-width:min(92vw,34rem);pointer-events:none;
+}
+.ss-toast{
+  display:flex;align-items:center;gap:.55rem;text-align:center;
+  background:linear-gradient(180deg,rgba(29,41,57,.96),rgba(11,21,38,.97));
+  color:#fff;font-size:.9375rem;font-weight:550;line-height:1.4;
+  padding:.7rem 1.15rem;border-radius:var(--r-pill);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 36px -12px rgba(11,21,38,.55);
+  opacity:0;transform:translateY(10px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.ss-toast::before{
+  content:"";flex:none;width:8px;height:8px;border-radius:50%;
+  background:#32D583;box-shadow:0 0 0 3px rgba(50,213,131,.20);
+}
+.ss-toast.is-in{opacity:1;transform:translateY(0)}
+
+/* ---------- Scroll reveals — JS fallback only ----------
+   Classes are added by js/interact.js solely where CSS view
+   timelines are unsupported; where they are supported this
+   block never matches anything. */
+.ss-rvl{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.ss-rvl-in{opacity:1;transform:none}
+
+@media print{.ss-toasts{display:none !important}}
+
+/* ---------- Hidden means hidden ----------
+   Component classes above set display on elements the app
+   also hides with the `hidden` attribute (.key-success is
+   display:flex; .btn is inline-flex, which un-hides the
+   "Back to the worked example" button). Author display rules
+   beat the UA's [hidden] rule, so without this guard those
+   elements show when they should not. This restores the
+   attribute's meaning everywhere, exactly as app.js expects. */
+[hidden]{display:none !important}
