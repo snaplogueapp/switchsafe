@@ -6,7 +6,10 @@
 <title>SwitchSafe — Every listing linked, every stock count right</title>
 <meta name="description" content="Before you switch off Marketplace Connect, SwitchSafe reads your Etsy and Shopify exports and shows exactly which listings will link, which won't, and why. The check is free. Every listing linked, every stock count right — one check, $39 once, never a subscription.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='6' width='30' height='36' rx='7' fill='%231E5631'/%3E%3Ccircle cx='24' cy='14.5' r='3.2' fill='%23FAF6EE'/%3E%3Cpath d='M16.5 29.5 L22 35 L32.5 22.5' fill='none' stroke='%23FAF6EE' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/switchsafe.css?v=vvip1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/switchsafe.css?v=ultra1">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -32,8 +35,12 @@
       <span class="wordmark-name">Switch<em>Safe</em></span>
     </a>
     <div class="head-right">
+      <nav class="head-nav" aria-label="Sections">
+        <a class="head-link" href="#checks">How it works</a>
+        <a class="head-link" href="#faq">FAQ</a>
+      </nav>
       <span class="deadline-pill" id="deadline-pill"><span class="dot"></span><span id="deadline-text">Etsy sync ends 29 Jan 2027</span></span>
-      <a class="head-link" href="#checks">How it works</a>
+      <a class="btn btn-primary btn-nav" href="#kit">Get the kit</a>
     </div>
   </div>
 </header>
@@ -42,7 +49,7 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">For Etsy sellers moving off Shopify's Marketplace Connect</p>
-    <h1>On 29 January 2027, Marketplace Connect stops syncing your Etsy shop.</h1>
+    <h1>On <em class="hl">29 January 2027</em>, Marketplace Connect stops syncing your Etsy shop.</h1>
     <p class="lead"><strong>Every listing linked, every stock count right — one check, $39 once, never a subscription.</strong></p>
     <p class="lead">Before you switch to a new sync app, SwitchSafe reads your Etsy and Shopify exports and shows you exactly which listings will link, which won't, and why. The check is free. If there's fixing to do, the kit does it — corrected files, ready to import.</p>
 
@@ -53,6 +60,35 @@
         <path d="M9 11.5 L11.2 13.7 L15.2 9.7"/>
       </svg>
       <p><strong>Your files never leave your computer.</strong> Nothing is uploaded, and your shop is never stored. The only thing kept on this device is your own kit key — so you never type it twice.</p>
+    </div>
+
+    <!-- Decorative product visual (aria-hidden; no JS hooks) -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-window">
+        <div class="hv-bar">
+          <span class="hv-dots"><i></i><i></i><i></i></span>
+          <span class="hv-url">switchsafe — your check</span>
+        </div>
+        <div class="hv-head">
+          <span class="hv-title">Example check · 13 listings</span>
+          <span class="hv-live"><i></i>Worked example</span>
+        </div>
+        <div class="hv-stats">
+          <div class="hv-stat is-ok"><span class="hv-num">1</span><span class="hv-label">Will link</span></div>
+          <div class="hv-stat is-bad"><span class="hv-num">5</span><span class="hv-label">Won’t link</span></div>
+          <div class="hv-stat is-warn"><span class="hv-num">4</span><span class="hv-label">Stock differs</span></div>
+        </div>
+        <div class="hv-rows">
+          <div class="hv-row"><span class="hv-name">Enamel pin, fox</span><span class="hv-sku">PIN-FOX-01</span><span class="hv-pill is-bad">Won’t link</span></div>
+          <div class="hv-row"><span class="hv-name">Tote bag, canvas</span><span class="hv-sku">TOTE-01</span><span class="hv-pill is-bad">Will break</span></div>
+          <div class="hv-row"><span class="hv-name">Knitted hat</span><span class="hv-sku">HAT-BLU</span><span class="hv-pill is-bad">Won’t link</span></div>
+          <div class="hv-row"><span class="hv-name">Wool scarf, mustard</span><span class="hv-sku">SCARF-WST-01</span><span class="hv-pill is-warn">Fix first</span></div>
+          <div class="hv-row"><span class="hv-name">Linen apron</span><span class="hv-sku">APR-LIN-NAT</span><span class="hv-pill is-ok">Safe</span></div>
+        </div>
+        <p class="hv-foot">Every problem named, in plain words.</p>
+      </div>
+      <span class="hv-chip is-rust">✕&nbsp; 5 won’t link — each one named</span>
+      <span class="hv-chip is-glass">Processed on this device</span>
     </div>
 
     <ol class="steps-strip">
