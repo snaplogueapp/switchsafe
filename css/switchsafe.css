@@ -969,3 +969,289 @@ a:hover{color:var(--pine-dark)}
 .checklist{display:none}
 .checklist.is-ready{display:block}
 @media print{.checklist{display:block}}
+
+/* ============================================================
+   RESULTS SECTION — VVIP FIX
+   The "What needs fixing" block raised to flagship data-product
+   standard (Linear / Raycast issue tables, Stripe Dashboard
+   density), staying inside the Ultra+ tokens:
+   · the verdict banner becomes a designed alert — white card,
+     semantic spine and glow, a squircle icon medallion, and the
+     "x of y will link cleanly" line set as a scannable sub-stat;
+   · the stat cards become KPI tiles — eyebrow label over a
+     financial numeral, a hairline-ruled sub-line, semantic glow;
+   · the source-of-truth chooser becomes a real segmented
+     control — two selectable cards with custom radio discs and
+     a checked card that carries a pine ring, tint and tick;
+   · the issues table becomes a flagship data table — white
+     hairline rows (severity lives in the accent bar and the
+     badge, not a full-row wash), a sticky header inside its
+     own scroll card, designed verdict badges with status dots,
+     mono SKUs that wrap at their hyphens, a muted "found"
+     column against a ruled, stronger "what to do" column, and
+     pair-confirm actions set as an embedded decision card.
+   Every rule is scoped to .results and wins by specificity or
+   cascade order over the Ultra / Ultra+ rules above and the
+   app.css supplement. No markup, copy or JS changed.
+   ============================================================ */
+
+/* ---------- Verdict banner: a designed alert ---------- */
+.results .verdict{
+  position:relative;overflow:hidden;
+  border-radius:24px;border:1px solid var(--line);
+  padding:var(--s6);
+  gap:var(--s5);align-items:flex-start;
+  box-shadow:var(--ring-top),var(--shadow-lg);
+}
+.results .verdict::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:5px;
+}
+.results .verdict.is-problems{
+  border-color:#EFD28C;
+  background:
+    radial-gradient(34rem 13rem at -6% -30%,rgba(220,138,3,.13),transparent 62%),
+    linear-gradient(180deg,var(--white),#FCFDFC);
+}
+.results .verdict.is-problems::before{background:linear-gradient(180deg,var(--marigold-soft),var(--marigold))}
+.results .verdict.is-clean{
+  border-color:#93DFB6;
+  background:
+    radial-gradient(34rem 13rem at -6% -30%,rgba(6,118,71,.12),transparent 62%),
+    linear-gradient(180deg,var(--white),#FCFDFC);
+}
+.results .verdict.is-clean::before{background:linear-gradient(180deg,var(--pine-bright),var(--pine))}
+/* the icon becomes a tinted squircle medallion */
+.results .verdict svg{
+  width:54px;height:54px;padding:13px;margin-top:1px;border-radius:17px;
+}
+.results .verdict.is-problems svg{
+  background:linear-gradient(180deg,#FFFAEB,#FEEFC3);
+  box-shadow:inset 0 0 0 1px rgba(181,71,8,.38),inset 0 1px 0 rgba(255,255,255,.85),
+             0 10px 18px -10px rgba(181,71,8,.55);
+}
+.results .verdict.is-clean svg{
+  background:linear-gradient(180deg,#ECFDF3,#CFF5DE);
+  box-shadow:inset 0 0 0 1px rgba(6,118,71,.38),inset 0 1px 0 rgba(255,255,255,.85),
+             0 10px 18px -10px rgba(6,118,71,.55);
+}
+.results .verdict h2{
+  font-size:clamp(1.7rem,2.7vw,2.1rem);letter-spacing:-.022em;line-height:1.05;
+  margin-bottom:var(--s2);
+}
+/* the first line under the headline is the sub-stat — set like data */
+.results .verdict p:first-of-type{
+  display:flex;align-items:baseline;gap:var(--s2);
+  color:var(--ink);font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;line-height:1.45;
+}
+.results .verdict p:first-of-type::before{
+  content:"";flex:none;width:8px;height:8px;border-radius:50%;
+  transform:translateY(-1px);
+}
+.results .verdict.is-problems p:first-of-type::before{background:var(--marigold);box-shadow:0 0 0 3px rgba(220,138,3,.20)}
+.results .verdict.is-clean p:first-of-type::before{background:var(--pine);box-shadow:0 0 0 3px rgba(6,118,71,.18)}
+.results .verdict p + p{margin-top:var(--s1);font-size:.9375rem}
+
+/* ---------- Stat cards: KPI tiles ---------- */
+.results .stat{
+  display:flex;flex-direction:column;
+  padding:var(--s5) var(--s5) var(--s4);
+  border-radius:24px;
+}
+.results .stat::before{height:5px}
+.results .stat::after{
+  content:"";position:absolute;top:-34px;right:-34px;width:118px;height:118px;
+  border-radius:50%;filter:blur(30px);opacity:.55;pointer-events:none;
+  transition:opacity .25s var(--ease);
+}
+.results .stat:hover::after{opacity:.95}
+.results .stat.is-ok::after{background:rgba(6,118,71,.20)}
+.results .stat.is-bad::after{background:rgba(217,45,32,.17)}
+.results .stat.is-warn::after{background:rgba(220,138,3,.22)}
+.results .stat .stat-label{
+  order:-1;margin:0 0 var(--s3);
+  font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-soft);position:relative;
+}
+.results .stat .stat-num{
+  font-size:3.65rem;line-height:.95;position:relative;
+}
+.results .stat .stat-sub{
+  margin-top:var(--s3);padding-top:var(--s3);
+  border-top:1px solid var(--line-soft);position:relative;
+}
+
+/* ---------- Truth chooser: a segmented control ---------- */
+.results fieldset.truth-row{
+  border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(180deg,var(--white),#FCFDFC);
+  box-shadow:var(--ring-top),var(--shadow-sm);
+  padding:var(--s5);gap:var(--s3);
+}
+.results .truth-row legend{
+  font-family:var(--font-display);font-size:1.125rem;font-weight:600;
+  letter-spacing:-.015em;color:var(--ink);padding:0 var(--s2);
+}
+.results .truth-row label{
+  flex:1 1 16rem;position:relative;align-items:flex-start;
+  gap:var(--s3);min-height:0;cursor:pointer;
+  border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:var(--s4);background:var(--white);
+  font-size:.9375rem;line-height:1.45;color:var(--ink-soft);
+  box-shadow:var(--shadow-xs);
+  transition:border-color .18s var(--ease),color .18s var(--ease),
+             background-color .18s var(--ease),box-shadow .18s var(--ease),
+             transform .18s var(--ease);
+}
+.results .truth-row label:hover{
+  border-color:var(--ink-faint);color:var(--ink);
+  transform:translateY(-1px);box-shadow:var(--shadow-sm);
+}
+.results .truth-row label:has(input:checked){
+  border-color:var(--pine);color:var(--pine-dark);font-weight:600;
+  background:linear-gradient(180deg,#F2FEF6,var(--pine-tint));
+  box-shadow:0 0 0 1px var(--pine),var(--shadow-sm);
+  padding-right:2.4rem;
+}
+/* tick chip on the chosen card */
+.results .truth-row label:has(input:checked)::after{
+  content:"";position:absolute;top:12px;right:12px;width:19px;height:19px;border-radius:50%;
+  background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 L10 17.5 L19 7'/%3E%3C/svg%3E") center/10px no-repeat;
+  box-shadow:0 2px 6px -2px rgba(6,118,71,.55);
+}
+.results .truth-row label:has(input:focus-visible){
+  box-shadow:0 0 0 3px var(--white),0 0 0 6px rgba(6,118,71,.55);
+}
+/* custom radio disc (the native input, restyled — still a real radio) */
+.results .truth-row input{
+  appearance:none;-webkit-appearance:none;flex:none;
+  width:22px;height:22px;margin:1px 0 0;padding:0;
+  border-radius:50%;border:2px solid var(--line-strong);background:var(--white);
+  display:grid;place-content:center;cursor:pointer;
+  transition:border-color .15s var(--ease);
+}
+.results .truth-row input::before{
+  content:"";width:10px;height:10px;border-radius:50%;
+  background:var(--pine);transform:scale(0);
+  transition:transform .16s var(--ease);
+}
+.results .truth-row input:checked{border-color:var(--pine)}
+.results .truth-row input:checked::before{transform:scale(1)}
+
+/* ---------- The table: a flagship data table ---------- */
+.results .table-scroll{
+  overflow:auto;max-height:min(74vh,46rem);
+  border:1px solid var(--line);border-radius:24px;
+  background:var(--card);
+  box-shadow:var(--ring-top),var(--shadow-lg),
+             inset -28px 0 28px -28px rgba(16,24,40,.14);
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+}
+.results .table-scroll::-webkit-scrollbar{width:8px;height:8px}
+.results .table-scroll::-webkit-scrollbar-track{background:transparent}
+.results .table-scroll::-webkit-scrollbar-thumb{
+  background:var(--line-strong);border:none;border-radius:8px;
+}
+.results .table-scroll::-webkit-scrollbar-thumb:hover{background:var(--ink-faint)}
+.results .results-table{font-size:.9375rem}
+/* the caption rides the card's top as the section's headline */
+.results .results-table caption{
+  font-size:1.55rem;letter-spacing:-.018em;
+  padding:var(--s5) var(--s5) var(--s4);
+}
+/* sticky header inside the scroll card */
+.results .results-table thead th{
+  position:sticky;top:0;z-index:3;
+  background:linear-gradient(180deg,#FBFCFC,#F0F2F5);
+  border-bottom:1px solid var(--line);
+  box-shadow:inset 0 -1px 0 var(--line-strong);
+  padding:.78rem var(--s4);
+}
+/* column geometry for the issues table (the direct child of .results) */
+.results > .table-scroll .results-table th:first-child{width:27%}
+.results > .table-scroll .results-table th:nth-child(2){width:14%}
+.results > .table-scroll .results-table th:nth-child(3){width:25%}
+.results > .table-scroll .results-table .col-fix{width:34%}
+/* white hairline rows — severity lives in the accent and the badge */
+.results .results-table td{
+  padding:1rem var(--s4);
+  border-bottom:1px solid var(--line-soft);
+}
+.results .results-table tbody tr.row-bad,
+.results .results-table tbody tr.row-warn,
+.results .results-table tbody tr.row-info{background-color:transparent}
+.results .results-table tbody tr{transition:background-color .15s var(--ease)}
+.results .results-table tbody tr:hover{background-color:#FBFCFB;background-image:none}
+.results .results-table tbody tr.row-bad:hover{background-image:linear-gradient(rgba(180,35,24,.05),rgba(180,35,24,.05))}
+.results .results-table tbody tr.row-warn:hover{background-image:linear-gradient(rgba(181,71,8,.05),rgba(181,71,8,.05))}
+.results .results-table tbody tr.row-info:hover{background-image:linear-gradient(rgba(52,64,84,.05),rgba(52,64,84,.05))}
+/* severity accent bar, with a whisper of tint washing out of it */
+.results .results-table tr.row-bad td:first-child{
+  box-shadow:inset 4px 0 0 var(--rust);
+  background-image:linear-gradient(90deg,rgba(180,35,24,.055),transparent 88%);
+}
+.results .results-table tr.row-warn td:first-child{
+  box-shadow:inset 4px 0 0 var(--marigold);
+  background-image:linear-gradient(90deg,rgba(220,138,3,.07),transparent 88%);
+}
+.results .results-table tr.row-info td:first-child{
+  box-shadow:inset 4px 0 0 var(--sky-ink);
+  background-image:linear-gradient(90deg,rgba(52,64,84,.055),transparent 88%);
+}
+/* listing cell */
+.results .listing-name{
+  font-size:1rem;font-weight:650;letter-spacing:-.012em;line-height:1.35;color:var(--ink);
+}
+/* designed verdict badge: tint, ring and a status dot */
+.results .badge{
+  display:inline-flex;align-items:center;gap:.42rem;
+  padding:.3rem .66rem .3rem .56rem;margin-top:.5rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.075em;line-height:1;
+}
+.results .badge::before{
+  content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;
+}
+.results .badge-file::before{display:none}
+/* SKUs: mono, and they wrap at their hyphens — never mid-token */
+.results .sku{
+  font-size:.84rem;font-weight:500;letter-spacing:.01em;color:var(--ink);
+  overflow-wrap:break-word;word-break:normal;
+}
+/* "what we found" reads as explanation; "what to do" as the action */
+.results > .table-scroll .results-table td:nth-child(3){
+  color:var(--ink-soft);font-size:.925rem;line-height:1.55;
+}
+.results .results-table td.fix-text{
+  color:var(--ink);font-weight:500;font-size:.9375rem;line-height:1.55;
+  border-left:1px solid var(--line-soft);
+}
+.results .results-table th.col-fix{border-left:1px solid var(--line-soft)}
+/* pair-confirm: an embedded decision card, not loose buttons */
+.results .pair-actions{
+  display:flex;flex-wrap:wrap;gap:var(--s2);
+  margin-top:var(--s3);padding:var(--s3);
+  background:var(--white);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow-xs);
+}
+/* the empty table is a calm, checked state — not a blank */
+.results .results-table td[colspan]{
+  padding:var(--s6) var(--s5);
+  font-size:1rem;color:var(--ink-soft);line-height:1.55;
+}
+.results .results-table td[colspan]::before{
+  content:"✓";display:inline-grid;place-content:center;
+  width:27px;height:27px;margin-right:var(--s3);border-radius:50%;
+  background:var(--pine-tint);color:var(--pine-dark);
+  font-size:.85rem;font-weight:700;vertical-align:-8px;
+  box-shadow:inset 0 0 0 1px rgba(6,118,71,.30);
+}
+
+/* small screens: the alert and cards tighten, the table keeps its card */
+@media(max-width:719px){
+  .results .verdict{padding:var(--s5);gap:var(--s4);border-radius:20px}
+  .results .verdict svg{width:46px;height:46px;padding:11px;border-radius:14px}
+  .results .verdict h2{font-size:1.5rem}
+  .results .stat{border-radius:20px}
+  .results fieldset.truth-row{padding:var(--s4);border-radius:20px}
+  .results .table-scroll{border-radius:20px}
+}
