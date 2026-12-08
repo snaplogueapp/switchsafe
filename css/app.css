@@ -1,0 +1,38 @@
+/* ============================================================
+   SwitchSafe — app.css (builder supplement)
+   Two components the design package didn't spec — the
+   source-of-truth chooser and the every-listing verdict list —
+   built strictly from the design tokens in switchsafe.css so
+   they sit invisibly inside the designer's system.
+   ============================================================ */
+
+.truth-row{
+  border:1.5px dashed var(--line-strong);border-radius:var(--r-card);
+  background:var(--card);padding:var(--s4) var(--s5);margin:0 0 var(--s6);
+  display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);align-items:center;
+}
+.truth-row legend{
+  font-weight:700;font-size:.9375rem;padding:0 var(--s2);
+}
+.truth-row label{
+  display:inline-flex;gap:var(--s2);align-items:center;cursor:pointer;
+  font-size:.9375rem;color:var(--ink-soft);min-height:32px;
+}
+.truth-row input{accent-color:var(--pine);width:18px;height:18px}
+
+.all-listings{margin-top:var(--s5)}
+.all-listings summary{
+  font-weight:700;cursor:pointer;font-size:1rem;list-style:none;
+  display:inline-flex;gap:var(--s2);align-items:center;min-height:44px;
+}
+.all-listings summary::-webkit-details-marker{display:none}
+.all-listings summary::after{content:"+";font-family:var(--font-display);color:var(--pine);font-size:1.25rem}
+.all-listings[open ] summary::after{content:"–"}
+.all-listings .table-scroll{margin-top:var(--s3)}
+
+.pair-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+
+#example-note{margin-bottom:var(--s4)}
+#diff-details summary{cursor:pointer;font-weight:600;font-size:.9375rem;margin-top:var(--s2)}
+#diff-details ul{margin:var(--s2) 0 0;padding-left:1.2rem;font-size:.875rem;color:var(--ink-soft)}
+#diff-details li{margin-bottom:var(--s1)}

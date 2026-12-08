@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwitchSafe — Every listing linked, every stock count right</title>
+<meta name="description" content="Before you switch off Marketplace Connect, SwitchSafe reads your Etsy and Shopify exports and shows exactly which listings will link, which won't, and why. The check is free. Every listing linked, every stock count right — one check, $39 once, never a subscription.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='6' width='30' height='36' rx='7' fill='%231E5631'/%3E%3Ccircle cx='24' cy='14.5' r='3.2' fill='%23FAF6EE'/%3E%3Cpath d='M16.5 29.5 L22 35 L32.5 22.5' fill='none' stroke='%23FAF6EE' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/switchsafe.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head">
+  <div class="wrap-wide">
+    <a class="wordmark" href="/" aria-label="SwitchSafe — home">
+      <svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-hidden="true">
+        <g transform="rotate(-10 24 24)">
+          <rect x="10" y="8" width="26" height="32" rx="6" fill="#D97706"/>
+          <circle cx="23" cy="15" r="3" fill="#FAF6EE"/>
+        </g>
+        <g transform="rotate(8 26 26)">
+          <rect x="14" y="10" width="26" height="32" rx="6" fill="#1E5631"/>
+          <circle cx="27" cy="17" r="3" fill="#FAF6EE"/>
+          <path d="M20.5 30.5 L25 35 L34 24" fill="none" stroke="#FAF6EE"
+                stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path d="M12 40.5 H38" stroke="#FAF6EE" stroke-width="2"
+              stroke-dasharray="3.5 3" stroke-linecap="round" opacity=".9"/>
+      </svg>
+      <span class="wordmark-name">Switch<em>Safe</em></span>
+    </a>
+    <div class="head-right">
+      <span class="deadline-pill" id="deadline-pill"><span class="dot"></span><span id="deadline-text">Etsy sync ends 29 Jan 2027</span></span>
+      <a class="head-link" href="#checks">How it works</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO (copy deck §1, verbatim) ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">For Etsy sellers moving off Shopify's Marketplace Connect</p>
+    <h1>On 29 January 2027, Marketplace Connect stops syncing your Etsy shop.</h1>
+    <p class="lead"><strong>Every listing linked, every stock count right — one check, $39 once, never a subscription.</strong></p>
+    <p class="lead">Before you switch to a new sync app, SwitchSafe reads your Etsy and Shopify exports and shows you exactly which listings will link, which won't, and why. The check is free. If there's fixing to do, the kit does it — corrected files, ready to import.</p>
+
+    <div class="shield-strip" role="note">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E5631"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 L19 5.5 V11 C19 16 16 19.4 12 21 C8 19.4 5 16 5 11 V5.5 Z"/>
+        <path d="M9 11.5 L11.2 13.7 L15.2 9.7"/>
+      </svg>
+      <p><strong>Your files never leave your computer.</strong> Nothing is uploaded, and your shop is never stored. The only thing kept on this device is your own kit key — so you never type it twice.</p>
+    </div>
+
+    <ol class="steps-strip">
+      <li><span class="step-num">1</span><div><strong>Add your two files</strong>
+        <span>Your Etsy listings export and your Shopify products export.</span></div></li>
+      <li><span class="step-num">2</span><div><strong>See what links — free</strong>
+        <span>Every listing matched, every problem named in plain words.</span></div></li>
+      <li><span class="step-num">3</span><div><strong>Fix it with the kit</strong>
+        <span>Corrected files and a checklist, ready to load. $39, once.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TOOL ============ -->
+<section class="wrap-wide">
+  <div class="tool-card" id="tool">
+    <h2>Check your listings</h2>
+    <p class="tool-sub">Two files, both free to download from your shops.
+      We match them by SKU and compare every stock count.</p>
+
+    <div class="dropzones">
+      <div class="dropzone" id="dz-etsy" role="button" tabindex="0"
+           aria-label="Add your Etsy listings file">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#575046"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15 V4 M8 7.5 L12 3.5 L16 7.5"/>
+          <path d="M4 15 V19 a1.5 1.5 0 0 0 1.5 1.5 h13 A1.5 1.5 0 0 0 20 19 V15"/>
+        </svg>
+        <span class="dz-title">Your Etsy listings file</span>
+        <span class="dz-action">Drop it here, or browse</span>
+        <p class="dz-help">Etsy: Shop Manager → Settings → Options →
+          Download Data → “Currently for sale listings” (CSV).</p>
+        <p class="dz-privacy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true"><path d="M12 3 L19 5.5 V11 C19 16 16 19.4 12 21 C8 19.4 5 16 5 11 V5.5 Z"/></svg>
+          Processed on this device</p>
+        <input type="file" id="file-etsy" accept=".csv,text/csv" hidden>
+      </div>
+
+      <div class="dropzone" id="dz-shopify" role="button" tabindex="0"
+           aria-label="Add your Shopify products file">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#575046"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15 V4 M8 7.5 L12 3.5 L16 7.5"/>
+          <path d="M4 15 V19 a1.5 1.5 0 0 0 1.5 1.5 h13 A1.5 1.5 0 0 0 20 19 V15"/>
+        </svg>
+        <span class="dz-title">Your Shopify products file</span>
+        <span class="dz-action">Drop it here, or browse</span>
+        <p class="dz-help">Shopify: Products → Export → “All products” (CSV).</p>
+        <p class="dz-privacy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true"><path d="M12 3 L19 5.5 V11 C19 16 16 19.4 12 21 C8 19.4 5 16 5 11 V5.5 Z"/></svg>
+          Processed on this device</p>
+        <input type="file" id="file-shopify" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn btn-primary btn-check" id="btn-check" type="button" disabled>Run the free check</button>
+      <p class="tool-note" id="tool-note">Takes about a minute. No account, no card, no upload.</p>
+      <button class="btn btn-quiet" id="btn-example" type="button" hidden>Back to the worked example</button>
+    </div>
+
+    <ul class="progress-steps" id="progress-steps" aria-live="polite">
+      <li data-step="1"><span class="p-dot"></span>Reading your files</li>
+      <li data-step="2"><span class="p-dot"></span>Matching listings by SKU</li>
+      <li data-step="3"><span class="p-dot"></span>Comparing stock counts</li>
+    </ul>
+    <div class="progress-bar" id="progress-bar"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="results wrap-wide" id="results" hidden>
+  <p class="tool-note" id="example-note" hidden>You're looking at the worked example — a made-up shop with one of every problem planted in it, so you can see exactly what the check does. Drop your own two files above and run it again to see your real numbers.</p>
+  <div class="verdict" id="verdict"></div>
+
+  <div class="stat-cards" id="stat-cards"></div>
+
+  <fieldset class="truth-row" id="truth-row">
+    <legend>When the two shops disagree, which shop is right?</legend>
+    <label><input type="radio" name="truth" value="etsy" checked> Trust Etsy — carry its numbers into Shopify</label>
+    <label><input type="radio" name="truth" value="shopify"> Trust Shopify — Etsy gets corrected by hand</label>
+  </fieldset>
+
+  <div class="table-scroll">
+    <table class="results-table">
+      <caption>What needs fixing</caption>
+      <thead><tr>
+        <th scope="col">Listing</th><th scope="col">SKU</th>
+        <th scope="col">What we found</th><th scope="col" class="col-fix">What to do</th>
+      </tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+  </div>
+
+  <details class="all-listings">
+    <summary>See every listing's verdict</summary>
+    <div class="table-scroll">
+      <table class="results-table">
+        <thead><tr><th scope="col">Listing</th><th scope="col">Verdict</th></tr></thead>
+        <tbody id="verdicts-body"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="sticky-summary" id="sticky-summary"></div>
+</section>
+
+<!-- ============ KIT (copy deck §4 + §7, verbatim) ============ -->
+<div class="kit-band" id="kit">
+  <div class="wrap">
+    <div class="kit-card">
+      <h2 id="kit-heading">The SwitchSafe kit</h2>
+      <p><strong>Every listing linked, every stock count right — one check, $39 once, never a subscription.</strong></p>
+      <p class="tool-sub" id="kit-intro">The check shows you the problems. The kit hands you the fixes — as files, ready to use.</p>
+
+      <ul class="kit-list">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>
+          <div><strong>Corrected Shopify import file</strong>
+          <span>your products with the SKU problems fixed, ready to import into Shopify.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>
+          <div><strong>Etsy fix list</strong>
+          <span>every change to make on the Etsy side, in plain language, in order.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>
+          <div><strong>Stock reconciliation file</strong>
+          <span>both shops' counts side by side, differences flagged, your true count carried into the corrected file.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>
+          <div><strong>Move checklist</strong>
+          <span>the whole switch, step by step, in the order that keeps you safe.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5631" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/></svg>
+          <div><strong>Calendar reminders</strong>
+          <span>the key dates before 29 January 2027, dropped into your calendar so the deadline never sneaks up on you.</span></div></li>
+      </ul>
+
+      <div class="kit-price">
+        <span class="amount">$39</span><span class="once">Once.</span>
+        <span class="vs">Not per month. Not per listing. Once.</span>
+      </div>
+
+      <ul class="kit-list" id="kit-contrast">
+        <li><div><span>The sync apps Shopify points you to charge $9–$99 a month — and their job only starts <em>after</em> you've connected and the breakage shows up. SwitchSafe is the check before the connection.</span></div></li>
+        <li><div><span>An agency will do the whole move for you, from $5,000. If your shop is smaller than that decision, this is the middle path: you keep the money, we do the matching.</span></div></li>
+        <li><div><span>A checklist alone tells you what's wrong. The kit also hands you the corrected files.</span></div></li>
+      </ul>
+
+      <div class="buy-row">
+        <a class="btn btn-primary btn-check" id="btn-buy" href="https://whop.com/wedding-sheet-co/switchsafe-etsy-to-shopify-move-kit/">Get the kit — $39 once</a>
+        <p class="buy-note">Pay once on Whop's secure checkout. Your key is your membership ID — after buying, open Whop, go to your memberships, open SwitchSafe, and copy the membership ID from that page. Paste it below and the kit unlocks right here in your browser.</p>
+      </div>
+
+      <form class="key-row" id="key-form" novalidate>
+        <label class="mono" for="kit-key" style="flex-basis:100%;font-weight:700">Already have your key?</label>
+        <p class="key-help">Your key is your membership ID — after buying, open Whop, go to your memberships, open SwitchSafe, and copy the membership ID from that page.</p>
+        <input class="key-input" id="kit-key" type="text" inputmode="text"
+               autocomplete="off" spellcheck="false" placeholder="Paste your membership ID">
+        <button class="btn btn-secondary" type="submit">Make my files</button>
+        <p class="key-error" id="key-error" hidden></p>
+      </form>
+      <p class="key-success" id="key-success" hidden>✓ Kit unlocked — your files are ready below.</p>
+
+      <div class="downloads" id="downloads" hidden>
+        <div class="packing-slip">
+          <h3>Your kit is ready.</h3>
+          <p class="dl-meta">Your files are written and waiting below. Download all of them now — they're generated in your browser, and we keep no copy. Start with the checklist: it tells you which file goes where, and in what order. If you need to come back, your key is in your email.</p>
+          <div id="dl-rows"></div>
+          <p class="dl-meta" id="diff-summary"></p>
+          <details id="diff-details">
+            <summary>See every change, cell by cell</summary>
+            <ul id="diff-list"></ul>
+          </details>
+          <p class="dl-meta" id="recheck-line"></p>
+          <div class="buy-row">
+            <button class="btn btn-secondary btn-small" id="btn-recheck" type="button">Recheck with the corrected file</button>
+            <button class="btn btn-quiet btn-small" id="btn-download-all" type="button">Download all files</button>
+          </div>
+          <p class="made-here">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 L19 5.5 V11 C19 16 16 19.4 12 21 C8 19.4 5 16 5 11 V5.5 Z"/></svg>
+            Made on this device, from your files. Nothing was uploaded.</p>
+          <p class="dl-meta">One check. Fixed once. Nothing monthly, ever.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHAT WE CHECK (copy deck §2, verbatim) ============ -->
+<section class="section wrap" id="checks">
+  <h2>The free check: what it looks for</h2>
+  <p class="section-sub">Drop in two files — your Etsy shop export and your Shopify product export. SwitchSafe lines them up against each other and reports back in plain language. It checks:</p>
+  <div class="checks-grid">
+    <div class="check-item"><p class="eyebrow">Check 1</p>
+      <p>Listings that exist in one shop and not the other. A sync app can't link what isn't there.</p></div>
+    <div class="check-item"><p class="eyebrow">Check 2</p>
+      <p>SKUs that are missing, repeated, or different between the two shops — the quiet reason listings refuse to link.</p></div>
+    <div class="check-item"><p class="eyebrow">Check 3</p>
+      <p>Products built as a single item in one shop and as variants in the other. This one has bitten sellers hard: one seller found around 400 products that wouldn't link for exactly this reason.</p></div>
+    <div class="check-item"><p class="eyebrow">Check 4</p>
+      <p>Stock counts that disagree between the shops — so you don't start life on a new app by overselling something you don't have.</p></div>
+  </div>
+  <p class="section-sub" style="margin-top:1.5rem">You see every problem on screen, free. No account, no card. And if the list comes back empty, you're safe — we'll tell you so, and there's nothing to buy.</p>
+</section>
+
+<hr class="stitch wrap">
+
+<!-- ============ FAQ (copy deck §5, verbatim) ============ -->
+<section class="section wrap faq" id="faq">
+  <h2>Questions</h2>
+
+  <details>
+    <summary>Do you upload my shop data?</summary>
+    <p>No. Your files never leave your computer. The check and the kit both run in your browser — we never see your listings, your stock counts or your sales, and there's no account and no database with your shop in it.</p>
+  </details>
+  <details>
+    <summary>Do I need both shops already?</summary>
+    <p>Yes. The check compares an Etsy export with a Shopify export, so you need both shops and a file from each. If your Shopify shop is brand new, import your products first — then run the check before you connect any sync app. That order is the whole point: check first, connect second.</p>
+  </details>
+  <details>
+    <summary>I sell products with variants. Am I covered?</summary>
+    <p>Variants are the main event. The check compares structure as well as SKUs, and flags every product that's a single item in one shop and a variant product in the other — the mismatch behind a documented case of around 400 listings that wouldn't link. If that's hiding in your catalogue, this finds it.</p>
+  </details>
+  <details>
+    <summary>What if the check finds nothing wrong?</summary>
+    <p>Then you're in good shape, and it cost you nothing. Don't buy the kit — there's nothing for it to fix. Switch when you're ready.</p>
+  </details>
+  <details>
+    <summary>Why not just pick a sync app and let it sort things out?</summary>
+    <p>Because a sync app links what matches and leaves the rest — and sellers usually find the breakage later, when an order goes wrong. You'll likely still want a sync app for day-to-day syncing after the move; that's their job, at $9–$99 a month. SwitchSafe is a different job, done once, before you switch. Our promise stays the same either way: Every listing linked, every stock count right — one check, $39 once, never a subscription.</p>
+  </details>
+  <details>
+    <summary>What happens after 29 January 2027?</summary>
+    <p>Marketplace Connect stops syncing Etsy: orders, inventory and listing updates stop flowing between your two shops. If you've already switched apps, nothing changes for you. And SwitchSafe still works after the deadline — sellers change sync apps all the time, and the check is the same before any switch.</p>
+  </details>
+  <details>
+    <summary>How does the key work?</summary>
+    <p>Pay once at Whop's checkout. Your key is your membership ID — after buying, open Whop, go to your memberships, open SwitchSafe, and copy the membership ID from that page. Paste it into SwitchSafe and the kit unlocks in your browser and writes your files from the exports you've already checked. Keep the key — it's your receipt and your way back in.</p>
+  </details>
+  <details>
+    <summary>What if something goes wrong?</summary>
+    <p>If the kit can't produce your files — a fault on our side — email us and we'll fix it or refund your $39. If it produces your files and you simply change your mind, that's not a refund situation: the free check exists so you can see exactly what's wrong before you spend anything.</p>
+  </details>
+</section>
+
+<!-- ============ FOOTER (copy deck §8, verbatim) ============ -->
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>SwitchSafe</h3>
+      <p>SwitchSafe — Every listing linked, every stock count right — one check, $39 once, never a subscription.<br>
+      Built for Etsy sellers moving off Marketplace Connect before 29 January 2027.</p>
+    </div>
+    <div>
+      <h3>The tool</h3>
+      <ul>
+        <li><a href="#tool">Run the free check</a></li>
+        <li><a href="#checks">What it looks for</a></li>
+        <li><a href="#kit">The kit — $39 once</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#faq">Refunds</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PRINTABLE CHECKLIST (kit deliverable; print CSS shows only this) ============ -->
+<section class="checklist" id="checklist" aria-hidden="true">
+  <h1>The move, in the right order.</h1>
+  <p>Work down the list. Each step is small; the order is what keeps you safe. Don't connect your new sync app until the fixes are in — a sync app can only link what already matches.</p>
+  <p>Aim to be fully switched well before 29 January 2027, while Marketplace Connect still syncs and you can still compare both sides.</p>
+  <h2>Your numbers</h2>
+  <p id="checklist-summary"></p>
+  <h2>The steps</h2>
+  <table>
+    <thead><tr><th>When</th><th>Step</th><th>Done</th></tr></thead>
+    <tbody id="checklist-steps"></tbody>
+  </table>
+  <h2>Your fixes</h2>
+  <table>
+    <thead><tr><th>Problem</th><th>Listing</th><th>SKU</th><th>What to do</th><th>Done</th></tr></thead>
+    <tbody id="checklist-fixes"></tbody>
+  </table>
+  <p class="print-foot">SwitchSafe — made on your own computer from your own files. <span id="checklist-date"></span></p>
+</section>
+
+<script src="js/csv.js"></script>
+<script src="js/schemas.js"></script>
+<script src="js/check.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/license.js"></script>
+<script src="js/example.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

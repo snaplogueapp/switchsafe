@@ -1,0 +1,14 @@
+TITLE,DESCRIPTION,PRICE,CURRENCY_CODE,QUANTITY,TAGS,MATERIALS,IMAGE1,SECTION_TITLE,VARIATION 1 TYPE,VARIATION 1 NAME,VARIATION 1 VALUES,VARIATION 2 TYPE,VARIATION 2 NAME,VARIATION 2 VALUES,SKU
+"Beeswax candle, 200 g",Handmade in our studio.,12.00,USD,14,handmade,,https://example.invalid/img.jpg,,,,,,,,CND-BWX-200
+"Oak serving board, large",Handmade in our studio.,46.00,USD,6,handmade,,https://example.invalid/img.jpg,,,,,,,,
+"Ceramic mug, speckled",Handmade in our studio.,18.00,USD,20,handmade,,https://example.invalid/img.jpg,,,,,,,,MUG-SPK-01
+Linen apron,Handmade in our studio.,34.00,USD,11,handmade,,https://example.invalid/img.jpg,,Dropdown,Style,"Natural, Striped",,,,"APR-LIN-NAT, APR-LIN-STR"
+"Wool scarf, mustard",Handmade in our studio.,42.00,USD,8,handmade,,https://example.invalid/img.jpg,,,,,,,,scarf-wst-01
+"Enamel pin, fox",Handmade in our studio.,9.00,USD,50,handmade,,https://example.invalid/img.jpg,,,,,,,,PIN-FOX-01
+Herb planter kit,Handmade in our studio.,28.00,USD,15,handmade,,https://example.invalid/img.jpg,,,,,,,,PLANT-KIT-01
+"Bath salts, lavender",Handmade in our studio.,14.00,USD,22,handmade,,https://example.invalid/img.jpg,,,,,,,,SALT-01
+Knitted hat,Handmade in our studio.,24.00,USD,30,handmade,,https://example.invalid/img.jpg,,Dropdown,Colour,"Red, Green, Blue",,,,"HAT-RED, HAT-GRN, HAT-BLU"
+Gift wrap add-on,Handmade in our studio.,3.00,USD,200,handmade,,https://example.invalid/img.jpg,,,,,,,,WRAP-01
+"Tote bag, canvas",Handmade in our studio.,22.00,USD,12,handmade,,https://example.invalid/img.jpg,,,,,,,,TOTE-01
+"Tote bag, small",Handmade in our studio.,16.00,USD,9,handmade,,https://example.invalid/img.jpg,,,,,,,,TOTE-01
+"Strawberry jam, 250 g",Handmade in our studio.,7.50,USD,25,handmade,,https://example.invalid/img.jpg,,,,,,,,JAM-STR-01
