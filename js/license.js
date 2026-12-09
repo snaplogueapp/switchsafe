@@ -11,7 +11,10 @@
      membership ID from that page.
    · The key reaches this page three ways: pasted into the key
      field, carried in the URL hash (#k=…) from a link, or
-     remembered in localStorage from last time.
+     remembered in sessionStorage from earlier in the same tab.
+     sessionStorage only — the key is never written to
+     localStorage, so it dies with the tab and never lingers on
+     a shared computer (round-7 marathon R7-4).
    · verify() asks our validation endpoint — a tiny proxy (see
      ../../api) that holds the company's Whop API key, because
      a company API key must never sit in a public web page —
@@ -61,9 +64,26 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: key })
     }).then(function (res) {
-      if (!res.ok) return { status: 'invalid', reason: 'That key was not recognised.' };
+      if (!res.ok) {
+        // A server error (5xx) means the key was never actually
+        // checked — say exactly that, and still fail closed. Any
+        // other refusal is the endpoint's answer about the key
+        // itself, and keeps the plain "not recognised" wording.
+        if (res.status >= 500) {
+          return {
+            status: 'error',
+            reason: 'The key checker hit a server problem, so that key couldn’t be checked. Wait a moment and try again.'
+          };
+        }
+        return { status: 'invalid', reason: 'That key was not recognised.' };
+      }
       return res.json().then(function (data) {
-        return data && data.valid
+        // The contract is a boolean, and only the boolean will
+        // do: a truthy stand-in ("yes", 1, a non-empty string)
+        // is a malformed answer, and a malformed answer must
+        // fail closed like any other refusal (round-9 marathon
+        // R9-3). Truthiness here unlocked the kit on a string.
+        return data && data.valid === true
           ? { status: 'valid', source: 'whop' }
           : { status: 'invalid', reason: 'That key was not recognised.' };
       });
@@ -84,13 +104,21 @@
     return verifyWithEndpoint(k);
   }
 
+  /* The key is kept in sessionStorage ONLY: it survives page
+     reloads inside the tab that unlocked the kit, and is gone
+     for good when the tab closes. Earlier builds kept it in
+     localStorage, where it outlived the visit on a shared
+     computer — remember() also deletes any such legacy copy,
+     so an old stored key can never linger or be recalled. */
   function remember(key) {
-    try { root.localStorage.setItem(CONFIG.STORAGE_KEY, normaliseKey(key)); } catch (e) { /* private mode */ }
+    try { root.sessionStorage.setItem(CONFIG.STORAGE_KEY, normaliseKey(key)); } catch (e) { /* private mode */ }
+    try { root.localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) { /* private mode */ }
   }
   function recalled() {
-    try { return root.localStorage.getItem(CONFIG.STORAGE_KEY) || ''; } catch (e) { return ''; }
+    try { return root.sessionStorage.getItem(CONFIG.STORAGE_KEY) || ''; } catch (e) { return ''; }
   }
   function forget() {
+    try { root.sessionStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) { /* private mode */ }
     try { root.localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) { /* private mode */ }
   }
   function keyFromHash() {

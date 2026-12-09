@@ -49,9 +49,46 @@
     return after;
   }
 
+  /* The Etsy fix list carries ONLY the problems the seller fixes
+     by hand on the Etsy side (round-2 marathon N4). Never in it:
+     Shopify-only rows, stock counts (the reconciliation file's
+     job), prices (the seller sets those, the kit never does),
+     unconfirmed title guesses, or a SKU rewrite the corrected
+     Shopify file already performs — that change travels in the
+     corrected file's own change summary instead. */
   function buildFixList(result) {
     var rows = [['Problem', 'Etsy listing', 'SKU (Etsy)', 'SKU (Shopify)', 'Shopify product', 'What to do', 'Done']];
+    // Single-pair SKU rewrites the kit has queued for the corrected
+    // file, as handle|from|to. A problem the file already fixes is
+    // not a hand fix. Blank-from writes (a missing Shopify SKU
+    // being filled in) are deliberately NOT counted here: that
+    // problem is carried by its own "SKU missing" row below.
+    var rewritten = {};
+    (result.fixes || []).forEach(function (f) {
+      if (f.type === 'sku' && f.from !== '') {
+        rewritten[f.handle + '|' + f.from + '|' + f.to] = 1;
+      }
+    });
+    // A confirmed pair whose one Shopify variant has no SKU at all
+    // also trips the general "SKUs don't match" row — the same
+    // single problem counted twice. The precise "SKU missing" row
+    // carries it, so the general row is dropped for that listing.
+    var blankSkuPair = {};
     result.issues.forEach(function (i) {
+      if (i.kind === 'shopify-no-sku' && i.etsyIndex != null) blankSkuPair[i.etsyIndex] = 1;
+    });
+    var HAND_FIX = {
+      'no-sku': 1, 'no-match-etsy': 1, 'duplicate-sku': 1,
+      'variant-structure': 1, 'variation-values': 1
+    };
+    result.issues.forEach(function (i) {
+      var include = !!HAND_FIX[i.kind];
+      if (i.kind === 'shopify-no-sku') include = i.etsyIndex != null;
+      if (i.kind === 'sku-case-space' || i.kind === 'sku-different') {
+        include = !rewritten[i.handle + '|' + i.skuShopify + '|' + i.skuEtsy] &&
+          !(i.kind === 'sku-different' && i.etsyIndex != null && blankSkuPair[i.etsyIndex]);
+      }
+      if (!include) return;
       rows.push([
         i.label,
         i.etsyIndex != null ? i.title : '',
@@ -67,13 +104,24 @@
 
   function buildStockFile(result) {
     var rows = [['SKU', 'Product', 'Etsy quantity', 'Shopify quantity', 'Agreed quantity', 'Note']];
+    // Every row names the shop the seller chose to trust — the
+    // disagreed rows because that choice settled them, and the
+    // agreement rows too: their agreed count still FOLLOWS the
+    // trusted shop, and a clean shop (all rows agreeing) must
+    // not be the one place the source goes unnamed (round-2 N5
+    // as completed by round-7 marathon R7-2).
+    var trusted = result.truth === 'shopify' ? 'Shopify' : 'Etsy';
     result.stockRows.forEach(function (r) {
       rows.push([
         r.sku, r.title,
         r.etsyQty == null ? '' : String(r.etsyQty),
         r.shopifyQty == null ? '' : String(r.shopifyQty),
         r.agreed == null ? '' : String(r.agreed),
-        r.basis + (r.etsyQty === r.shopifyQty ? ' — counts already agree' : ' — counts disagreed; agreed count follows the shop you chose to trust')
+        r.basis + (r.etsyQty === r.shopifyQty
+          ? ' — counts already agree; agreed count follows ' + trusted +
+            ', the shop you chose to trust'
+          : ' — counts disagreed; agreed count follows ' + trusted +
+            ', the shop you chose to trust')
       ]);
     });
     return csv.toCSV(rows);
@@ -91,12 +139,21 @@
 
   function buildICS(now) {
     var stamp = icsStamp(now || new Date());
+    // All-day events carry an explicit DTEND (the following day,
+    // DATE form) — RFC 5545 lets it be omitted, but explicit beats
+    // every calendar app's guesswork (round-2 marathon N6).
+    function nextDay(date) {
+      var d = new Date(Date.UTC(+date.slice(0, 4), +date.slice(4, 6) - 1, +date.slice(6, 8) + 1));
+      function p(x) { return (x < 10 ? '0' : '') + x; }
+      return '' + d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate());
+    }
     function event(uid, date, summary, description) {
       return [
         'BEGIN:VEVENT',
         'UID:' + uid,
         'DTSTAMP:' + stamp,
         'DTSTART;VALUE=DATE:' + date,
+        'DTEND;VALUE=DATE:' + nextDay(date),
         'SUMMARY:' + icsEscape(summary),
         'DESCRIPTION:' + icsEscape(description),
         'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(summary), 'END:VALARM',
